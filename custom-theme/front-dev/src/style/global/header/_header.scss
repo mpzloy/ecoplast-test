@@ -1,0 +1,61 @@
+@use "../../tools/mixins" as *;
+
+@use "header-nav" as headerNav;
+@use "burger" as burger;
+
+.header {
+  width: 100%;
+  padding-top: 56px;
+  padding-bottom: 56px;
+  position: relative;
+
+  @include to($sm) {
+    --btn-max-width: 206px;
+  }
+
+  &__wrapper {
+    width: 100%;
+    max-width: var(--wrapper-size);
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    padding: 0 var(--wrapper-offset);
+    margin: 0 auto;
+  }
+
+  &__logo {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 150%;
+    color: var(--black);
+    margin-right: auto;
+    position: relative;
+    z-index: 1;
+
+    a {
+      text-decoration: none;
+      color: inherit;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__burger {
+    display: none;
+
+    @include to($sm) {
+      display: block;
+    }
+  }
+}
+
+

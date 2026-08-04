@@ -1,0 +1,64 @@
+@use "../../tools/mixins" as *;
+
+@use "../../global/main/form" as form;
+
+.page-contact-us {
+  --page-grid-size: 50%;
+
+  @include to($sm) {
+    --page-h1-align: center;
+    --subtitle-align: center;
+  }
+
+  .page-form {
+    --btn-fz: 20px;
+    --btn-pd: 16px 32px;
+
+    .number,
+    .phone {
+      --form-field-size: 1;
+    }
+  }
+}
+
+.contact-us {
+  &__section {
+    padding-top: 80px;
+    padding-bottom: 55px;
+  }
+
+  &__container {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 32px;
+
+    @include to($md) {
+      gap: 48px 32px;
+    }
+  }
+
+  &__content {
+    grid-column: 1 / 7;
+
+    @include to($md) {
+      grid-column: 2 / 12;
+      order: 1;
+    }
+  }
+
+  &__image {
+    grid-column: 8 / -1;
+
+    @include to($md) {
+      grid-column: 2 / 12;
+    }
+
+    img {
+      border-radius: 8px;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+}

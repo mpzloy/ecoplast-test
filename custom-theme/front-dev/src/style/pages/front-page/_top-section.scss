@@ -1,0 +1,10 @@
+@use "../../tools/mixins" as *;
+
+.front-page {
+  &__top-section {
+    --subtitle-align: center;
+
+    padding-top: 120px;
+    padding-bottom: 124px;
+  }
+}

@@ -1,0 +1,69 @@
+@use "../../tools/mixins" as *;
+
+.header {
+  &.menuShowed {
+    .header__nav {
+      left: 0;
+    }
+  }
+
+  &__nav {
+    background-color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 48px;
+
+    @include to($sm) {
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      padding-top: 164px;
+      position: fixed;
+      top: 0;
+      left: -100%;
+      transition: left var(--transition);
+    }
+  }
+
+  &__menu {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    padding-left: unset;
+    margin: unset;
+
+    @include to($sm) {
+      display: block;
+      width: 100%;
+      padding: 0 16px;
+    }
+
+    .nav {
+      &-item {
+        @include to($sm) {
+          text-align: center;
+          border-bottom: 1px solid var(--light-grey);
+          width: 100%;
+          padding-top: 7px;
+          padding-bottom: 10px;
+        }
+      }
+
+      &-link {
+        font-size: 20px;
+        font-weight: 500;
+        line-height: 150%;
+        text-decoration: none;
+        color: var(--black);
+        display: inline-block;
+        width: max-content;
+        transition: text-shadow var(--transition);
+
+        &:hover {
+          text-shadow: 0 2px 2px rgba(0, 0, 0, .2);
+        }
+      }
+    }
+  }
+}

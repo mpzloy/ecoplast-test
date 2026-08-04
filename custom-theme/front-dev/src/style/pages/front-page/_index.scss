@@ -1,0 +1,13 @@
+@use "../../tools/mixins" as *;
+
+@use "top-section" as topSection;
+@use "../../sections/image-section" as imageSection;
+@use "../../sections/grid-section" as gridSection;
+
+.front-page {
+  --page-h1-align: center;
+
+  @include to($md) {
+    --page-grid-size: 100%;
+  }
+}

@@ -1,0 +1,10 @@
+@use "../tools/mixins" as *;
+
+@use "../global/parts/card" as card;
+
+.grid-section {
+  --subtitle-mb: 32px;
+
+  padding-top: 120px;
+  padding-bottom: 120px;
+}

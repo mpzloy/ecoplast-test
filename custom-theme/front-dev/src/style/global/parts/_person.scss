@@ -1,0 +1,42 @@
+@use "../../tools/mixins" as *;
+
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: auto;
+
+  &-bio {
+
+  }
+
+  &-name {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 150%;
+    color: var(--person-name-color, var(--black));
+    margin-bottom: var(--person-name-mb, 2px);
+  }
+
+  &-avatar {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: normal;
+    color: var(--person-avatar-color, var(--white));
+    background-color: var(--person-avatar-bgc, var(--light-grey));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--person-avatar-size, 45px);
+    height: var(--person-avatar-size, 45px);
+  }
+
+  &-description {
+    font-size: var(--person-description-fz, 16px);
+    font-weight: 500;
+    line-height: 150%;
+    color: var(--person-description-color, var(--subtitle-color));
+  }
+}

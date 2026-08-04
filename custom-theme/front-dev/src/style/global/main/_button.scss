@@ -1,0 +1,35 @@
+@use "../../tools/mixins" as *;
+
+.btn {
+  font-size: var(--btn-fz, 16px);
+  font-weight: 500;
+  line-height: 150%;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--btn-color, var(--white));
+  background-color: var(--btn-bgc, var(--black));
+  border-radius: 8px;
+  border: none;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, .05);
+  cursor: pointer;
+  width: 100%;
+  max-width: var(--btn-max-width, max-content);
+  display: block;
+  flex-grow: 1;
+  transition: color var(--transition), background-color var(--transition);
+  padding: var(--btn-pd, 14px 24px);
+
+  &:hover {
+    color: var(--btn-color-hover, var(--white));
+    background-color: var(--btn-bgc-hover, var(--dark));
+  }
+
+  &-group {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: var(--btn-group-justify, center);
+    gap: 20px;
+  }
+}

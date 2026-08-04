@@ -1,0 +1,146 @@
+@use "../../tools/mixins" as *;
+
+:root {
+  --black: #000;
+  --white: #fff;
+  --dark: #222;
+  --light-grey: #e6e6e6;
+  --burger-color: var(--black);
+  --subtitle-color: #828282;
+  --border-color: #f7f7f7;
+  --nav-color: #454545;
+
+  --wrapper-size: 1440px;
+  --wrapper-offset: 80px;
+
+  --transition: ease .3s;
+
+  --font-family: "Inter", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-family);
+  font-size: 16px;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  @include to($xs) {
+    --wrapper-offset: 16px;
+  }
+}
+
+main {
+  flex-grow: 1;
+}
+
+figure {
+  margin: unset;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: var(--wrapper-size);
+  padding: 0 var(--wrapper-offset);
+  margin: 0 auto;
+}
+
+.page {
+  &-h1 {
+    font-size: 64px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-align: var(--page-h1-align, left);
+    color: var(--black);
+    max-width: var(--page-h1-max-width, 100%);
+    margin: 0 auto var(--page-h1-mb, 24px);
+
+    @include to($xs) {
+      font-size: 32px;
+    }
+
+    h1 {
+      font-size: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+      color: inherit;
+      margin: unset;
+    }
+  }
+
+  &-h2 {
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 110%;
+    text-align: var(--page-h2-align, left);
+    color: var(--black);
+    max-width: var(--page-h2-max-width, 100%);
+    margin: 0 auto var(--page-h2-mb, 8px);
+
+    @include to($xs) {
+      font-size: 32px;
+    }
+
+    h2 {
+      font-size: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+      color: inherit;
+      margin: unset;
+    }
+  }
+
+  &-subtitle {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 150%;
+    text-align: var(--subtitle-align, left);
+    color: var(--subtitle-color);
+    max-width: var(--subtitle-max-width, 100%);
+    margin: 0 auto var(--subtitle-mb, 24px);
+
+    @include to($sm) {
+      font-size: 16px;
+    }
+  }
+
+  &-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--page-grid-gap, 32px);
+
+    > * {
+      flex: 1 1 calc(var(--page-grid-size, 33.333%) - var(--page-grid-gap, 32px) * 2 / 3);
+      min-width: 0;
+    }
+  }
+}
+
+.facebook-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.instagram-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.linkedin-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.youtube-icon {
+  width: 40px;
+  height: 40px;
+}

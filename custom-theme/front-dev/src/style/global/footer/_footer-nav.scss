@@ -1,0 +1,56 @@
+@use "../../tools/mixins" as *;
+
+.footer__nav {
+  grid-column-start: 7;
+  grid-column-end: 13;
+
+  @include to(680px) {
+    grid-column-start: 1;
+    grid-column-end: -1;
+  }
+
+  .menu-items {
+    list-style-type: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    padding-left: unset;
+    margin: unset;
+
+    @include to($xs) {
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+    }
+  }
+
+  .nav-item-has-children {
+    & > a {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 150%;
+      color: var(--black);
+      display: block;
+      margin-bottom: 24px;
+
+      &[href="#"] {
+        cursor: default;
+      }
+    }
+  }
+
+  .sub-menu {
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-left: unset;
+    margin: unset;
+
+    a {
+      color: var(--footer-nav-color, var(--nav-color));
+    }
+  }
+}

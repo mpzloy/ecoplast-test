@@ -1,0 +1,85 @@
+@use "../../tools/mixins" as *;
+
+@use "footer-nav" as footerNav;
+
+.footer {
+  padding-top: 48px;
+  padding-bottom: 48px;
+
+  &__wrapper {
+    width: 100%;
+    max-width: var(--wrapper-size);
+    align-items: center;
+    gap: 32px;
+    padding: 0 var(--wrapper-offset);
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+
+    @include to($sm) {
+      gap: 16px;
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__logo {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 150%;
+    color: #000;
+    margin-bottom: 32px;
+
+    a {
+      text-decoration: none;
+      color: inherit;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__contact {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    margin-right: auto;
+
+    grid-column-start: 1;
+    grid-column-end: 3;
+
+    @include to(680px) {
+      grid-column-start: 1;
+      grid-column-end: 13;
+
+      display: contents;
+    }
+  }
+
+  &__social {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+
+    @include to(680px) {
+      order: 1
+    }
+
+    a {
+      text-decoration: none;
+      line-height: 0;
+      color: inherit;
+
+      &:hover svg {
+        fill: var(--social-fill, #555);
+        transform: scale(1.1);
+      }
+    }
+
+    svg {
+      transition: fill var(--transition), transform var(--transition);
+    }
+  }
+}

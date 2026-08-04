@@ -1,0 +1,51 @@
+@use "../../tools/mixins" as *;
+
+.burger {
+  --burger-height: 30px;
+  --burger-item-height: 6px;
+  --burger-item-width: 51px;
+
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+  align-items: flex-end;
+  width: var(--burger-width);
+  height: var(--burger-height);
+  padding: 0;
+  position: relative;
+  z-index: 3;
+
+  &-item {
+    background-color: var(--burger-color);
+    border-radius: var(--burger-item-height);
+    display: block;
+    width: var(--burger-item-width);
+    height: var(--burger-item-height);
+
+    &:nth-child(2) {
+      width: 33px;
+    }
+  }
+
+  &.active {
+    .burger-item {
+      align-items: center;
+
+      &:nth-child(2) {
+        background: transparent;
+      }
+
+      &:nth-child(1) {
+        transform: translateY(12px) rotate(45deg);
+      }
+
+      &:nth-child(3) {
+        transform: translateY(-12px) rotate(-45deg);
+      }
+    }
+  }
+}
